@@ -1,82 +1,78 @@
-using UnityEngine;
+using UnityEngine;                                    // Unity'nin hazır kodlarını kullanmak için
 
-// ANA KARAKTER: klavyeyle hareket eden küp.
-public class PlayerController : MonoBehaviour
+// ANA KARAKTER: klavyeyle hareket eden mavi küp.
+public class PlayerController : MonoBehaviour         // MonoBehaviour sayesinde objeye takılabiliyor
 {
-    // Inspector'dan ayarlanan değerler (private ama Inspector'da görünür)
-    [SerializeField] private string playerName = "Kup";
-    [SerializeField] private int maxHealth = 100;
-    [SerializeField] private float speed = 5f;
+    [SerializeField] private string playerName = "Kup";  // Inspector'da görünen isim
+    [SerializeField] private int maxHealth = 100;        // Inspector'da görünen maksimum can
+    [SerializeField] private float speed = 5f;           // Inspector'da görünen hız (f = float)
 
-    private PlayerStats stats;   // data class'tan oluşturacağımız nesne
-    private int health;          // asıl can değeri (gizli)
+    private PlayerStats stats;     // Data class'tan oluşturacağımız nesne
+    private int health;            // ASIL can değeri (gizli)
 
-    // KORUMALI DEĞER: can asla 0'ın altına, maksimumun üstüne çıkamaz
+    // KORUMALI DEĞER: can bu property'den geçmek zorunda.
+    // Can asla 0'ın altına inmez, maksimumun üstüne çıkmaz.
     public int Health
     {
-        get { return health; }
-        set
+        get { return health; }     // Canı soran olursa söyle
+        set                        // Canı değiştiren olursa kontrol et (value = yeni değer)
         {
-            if (value < 0)
+            if (value < 0)                       // Yeni değer 0'dan küçükse
             {
-                health = 0;
+                health = 0;                      // 0 yap (can eksi olmaz)
             }
-            else if (value > stats.MaxHealth)
+            else if (value > stats.MaxHealth)    // Yeni değer maksimumdan büyükse
             {
-                health = stats.MaxHealth;
+                health = stats.MaxHealth;        // Maksimum yap (100'ü geçmez)
             }
-            else
+            else                                 // Normal bir değerse
             {
-                health = value;
+                health = value;                  // Olduğu gibi kaydet
             }
         }
     }
 
-    // HESAPLANAN PROPERTY: sadece get var, can 0'dan büyükse yaşıyor
+    // HESAPLANAN PROPERTY: sadece get var, bir yere kaydedilmez.
     public bool IsAlive
     {
-        get { return health > 0; }
+        get { return health > 0; }     // Can 0'dan büyükse true (yaşıyor), değilse false
     }
 
-    // Oyun başlayınca 1 kere çalışır
-    void Start()
+    void Start()                       // Oyun başlayınca 1 KERE çalışır
     {
-        stats = new PlayerStats(playerName, maxHealth, speed);
-        Health = stats.MaxHealth;
-        Debug.Log(stats.Name + " oyuna basladi. Can: " + Health);
+        stats = new PlayerStats(playerName, maxHealth, speed);    // Data class'tan nesne oluştur (new)
+        Health = stats.MaxHealth;                                 // Canı fulle başlat
+        Debug.Log(stats.Name + " oyuna basladi. Can: " + Health); // Console'a yaz
     }
 
-    // Her karede (frame) çalışır
-    void Update()
+    void Update()                      // HER KAREDE çalışır (saniyede onlarca kez)
     {
-        if (!IsAlive)
+        if (!IsAlive)                  // Ölü müyüz? (! = değil)
         {
-            return; // öldüysek hareket etme
+            return;                    // Öyleyse aşağıyı çalıştırma, küp donsun
         }
 
-        float x = Input.GetAxis("Horizontal"); // A/D veya sol/sağ ok
-        float z = Input.GetAxis("Vertical");   // W/S veya yukarı/aşağı ok
+        float x = Input.GetAxis("Horizontal");   // A/D tuşları: -1 sol, +1 sağ, 0 basılmıyor
+        float z = Input.GetAxis("Vertical");     // W/S tuşları: -1 geri, +1 ileri
 
-        Vector3 move = new Vector3(x, 0, z);
-        transform.Translate(move * stats.Speed * Time.deltaTime);
+        Vector3 move = new Vector3(x, 0, z);     // Gidilecek yön (y = 0, zıplama yok)
+        transform.Translate(move * stats.Speed * Time.deltaTime);  // Küpü o yöne kaydır
     }
 
-    // Tuzak bunu çağırır: canı azaltır
-    public void TakeDamage(int amount)
+    public void TakeDamage(int amount) // TUZAK bunu çağırır
     {
-        Health = Health - amount;
+        Health = Health - amount;      // Canı azalt (setter 0'ın altına düşürmez)
         Debug.Log("Hasar aldin! Can: " + Health);
 
-        if (!IsAlive)
+        if (!IsAlive)                  // Can bittiyse
         {
             Debug.Log("OYUN BITTI");
         }
     }
 
-    // İksir bunu çağırır: canı artırır
-    public void Heal(int amount)
+    public void Heal(int amount)       // İKSİR bunu çağırır
     {
-        Health = Health + amount;
+        Health = Health + amount;      // Canı artır (setter maksimumu geçirmez)
         Debug.Log("Iyilestin! Can: " + Health);
     }
 }
