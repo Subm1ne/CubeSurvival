@@ -1,16 +1,8 @@
-using UnityEngine;
-
-public class Trap : MonoBehaviour
+public class Trap : Interactable
 {
-    [SerializeField] private int damage = 20;
-
-    void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null)
-        {
-            player.TakeDamage(damage);
-        }
+        base.Apply(player);
+        player.TakeDamage(amount);
     }
 }
