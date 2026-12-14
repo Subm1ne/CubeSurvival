@@ -1,17 +1,8 @@
-using UnityEngine;
-
-public class HealthPotion : MonoBehaviour
+public class HealthPotion : Interactable
 {
-    [SerializeField] private int healAmount = 30;
-
-    void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null)
-        {
-            player.Heal(healAmount);
-            Destroy(gameObject);
-        }
+        base.Apply(player);
+        player.Heal(amount);
     }
 }
