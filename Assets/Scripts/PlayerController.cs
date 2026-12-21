@@ -5,9 +5,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private string playerName = "Kup";
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private float speed = 5f;
+    [SerializeField] private int maxShield = 50;
 
     private PlayerStats stats;
     private int health;
+    private int shield;
 
     public int Health
     {
@@ -25,6 +27,26 @@ public class PlayerController : MonoBehaviour
             else
             {
                 health = value;
+            }
+        }
+    }
+
+    public int Shield
+    {
+        get { return shield; }
+        set
+        {
+            if (value < 0)
+            {
+                shield = 0;
+            }
+            else if (value > maxShield)
+            {
+                shield = maxShield;
+            }
+            else
+            {
+                shield = value;
             }
         }
     }
@@ -57,8 +79,15 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        Health = Health - amount;
-        Debug.Log("Hasar aldin! Can: " + Health);
+        int rest = amount - Shield;
+        Shield = Shield - amount;
+
+        if (rest > 0)
+        {
+            Health = Health - rest;
+        }
+
+        Debug.Log("Hasar aldin! Kalkan: " + Shield + " Can: " + Health);
 
         if (!IsAlive)
         {
@@ -70,5 +99,11 @@ public class PlayerController : MonoBehaviour
     {
         Health = Health + amount;
         Debug.Log("Iyilestin! Can: " + Health);
+    }
+
+    public void AddShield(int amount)
+    {
+        Shield = Shield + amount;
+        Debug.Log("Kalkan aldin! Kalkan: " + Shield);
     }
 }
