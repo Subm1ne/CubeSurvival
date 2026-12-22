@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IDescribable
 {
     [SerializeField] private string playerName = "Kup";
     [SerializeField] private int maxHealth = 100;
@@ -105,5 +105,10 @@ public class PlayerController : MonoBehaviour
     {
         Shield = Shield + amount;
         Debug.Log("Kalkan aldin! Kalkan: " + Shield);
+    }
+
+    public string Describe()
+    {
+        return playerName + ": en fazla " + maxHealth + " can, " + maxShield + " kalkan";
     }
 }

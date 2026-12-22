@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Interactable : MonoBehaviour
+public abstract class Interactable : MonoBehaviour, IDescribable
 {
     [SerializeField] protected int amount = 20;
     [SerializeField] private bool destroyOnUse = false;
@@ -11,6 +11,7 @@ public class Interactable : MonoBehaviour
 
         if (player != null)
         {
+            Debug.Log(gameObject.name + " oyuncuya dokundu");
             Apply(player);
 
             if (destroyOnUse)
@@ -20,8 +21,10 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    protected virtual void Apply(PlayerController player)
+    protected abstract void Apply(PlayerController player);
+
+    public virtual string Describe()
     {
-        Debug.Log(gameObject.name + " oyuncuya dokundu");
+        return gameObject.name + ": ";
     }
 }
